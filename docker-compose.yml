@@ -1,0 +1,52 @@
+version: "3.9"
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: superheroes_mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: superheroes_db
+    volumes:
+      - mongo_data:/data/db
+      - ./docker/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    ports:
+      - "27017:27017"
+    networks:
+      - superheroes_net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: superheroes_backend
+    restart: unless-stopped
+    environment:
+      MONGO_URI: mongodb://mongo:27017/superheroes_db
+      PORT: 4000
+    ports:
+      - "4000:4000"
+    depends_on:
+      - mongo
+    networks:
+      - superheroes_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: superheroes_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - superheroes_net
+
+volumes:
+  mongo_data:
+
+networks:
+  superheroes_net:
+    driver: bridge

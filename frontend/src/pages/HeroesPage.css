@@ -1,0 +1,56 @@
+.heroes-page { padding: 2rem 1.5rem 4rem; }
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.page-title {
+  font-family: "Bangers", cursive;
+  font-size: 2.4rem;
+  letter-spacing: .05em;
+  line-height: 1;
+}
+.page-count { color: var(--muted); font-size: .88rem; margin-top: .25rem; }
+
+/* Search */
+.search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 260px;
+}
+.search-icon {
+  position: absolute;
+  left: .8rem;
+  font-size: 1rem;
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  padding: .55rem 2.5rem .55rem 2.5rem;
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: .9rem;
+  outline: none;
+  transition: border-color .2s;
+}
+.search-input:focus { border-color: var(--yellow); }
+.search-clear {
+  position: absolute;
+  right: .8rem;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.search-clear:hover { color: var(--text); }

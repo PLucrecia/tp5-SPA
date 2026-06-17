@@ -1,0 +1,71 @@
+.carousel {
+  position: relative;
+  background: var(--dark2);
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.carousel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 1rem;
+  display: block;
+}
+
+.animate-in {
+  animation: fadeImg .3s ease;
+}
+@keyframes fadeImg {
+  from { opacity: 0; transform: scale(.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,.55);
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: background .2s;
+  padding-bottom: 2px;
+}
+.carousel-btn:hover { background: rgba(0,0,0,.85); }
+.carousel-btn.prev  { left: .5rem; }
+.carousel-btn.next  { right: .5rem; }
+
+.carousel-dots {
+  position: absolute;
+  bottom: .6rem;
+  left: 0; right: 0;
+  display: flex;
+  justify-content: center;
+  gap: .35rem;
+}
+
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,.35);
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+  padding: 0;
+}
+.dot.active {
+  background: var(--yellow);
+  transform: scale(1.3);
+}
